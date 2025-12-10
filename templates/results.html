@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Results - CSV Regression Trainer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="main-card">
+            <div class="success-banner">
+                <h2>✅ Model Trained Successfully!</h2>
+                <p class="mb-0">Your linear regression model is ready</p>
+            </div>
+
+            <!-- Metrics -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="metric-card">
+                        <p>R² Score</p>
+                        <h3>{{ "%.4f"|format(r2) }}</h3>
+                        <small>Model fit quality</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="metric-card">
+                        <p>RMSE</p>
+                        <h3>{{ "%.4f"|format(rmse) }}</h3>
+                        <small>Root Mean Squared Error</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Model Equation -->
+            <div class="section">
+                <h5>📐 Model Equation</h5>
+                <div class="equation">
+                    {{ target }} = {{ "%.4f"|format(intercept) }} (intercept)
+                </div>
+                <p class="text-muted mt-2 mb-0">Plus the weighted sum of features shown below</p>
+            </div>
+
+            <!-- Coefficients -->
+            <div class="section">
+                <h5>📊 Feature Coefficients</h5>
+                <div class="table-responsive">
+                    {{ coef_table|safe }}
+                </div>
+                <p class="text-muted mt-2 mb-0">
+                    <strong>Interpretation:</strong> These values show how much the target changes when each feature increases by 1 unit, holding other features constant.
+                </p>
+            </div>
+
+            <!-- Metrics Explanation -->
+            <div class="section">
+                <h5>📈 Metrics Explanation</h5>
+                <ul>
+                    <li><strong>R² Score:</strong> Indicates how well the model fits the data (0 to 1, higher is better). 
+                        {% if r2 > 0.8 %}
+                            <span class="badge bg-success">Excellent fit!</span>
+                        {% elif r2 > 0.6 %}
+                            <span class="badge bg-info">Good fit</span>
+                        {% elif r2 > 0.4 %}
+                            <span class="badge bg-warning">Moderate fit</span>
+                        {% else %}
+                            <span class="badge bg-danger">Weak fit</span>
+                        {% endif %}
+                    </li>
+                    <li><strong>RMSE:</strong> Average prediction error in the same units as your target variable. Lower is better.</li>
+                </ul>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-grid gap-2 mt-4">
+                <a href="/predict" class="btn btn-custom btn-lg">
+                    🎯 Make Predictions →
+                </a>
+                <a href="/" class="btn btn-outline-secondary">
+                    ← Train New Model
+                </a>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>

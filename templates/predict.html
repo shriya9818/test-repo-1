@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Predictions - CSV Regression Trainer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="main-card">
+            <h1 class="text-center">🎯 Make Predictions</h1>
+            <p class="text-center text-muted mb-4">Enter values for each feature to predict <strong>{{ target }}</strong></p>
+
+            {% if prediction is defined %}
+            <!-- Prediction Result -->
+            <div class="prediction-result">
+                <p class="mb-0">Predicted {{ target }}</p>
+                <h2>{{ "%.4f"|format(prediction) }}</h2>
+                <small>Based on your input values</small>
+            </div>
+
+            <!-- Input Summary -->
+            <div class="section">
+                <h5>📋 Your Input Values</h5>
+                <div class="input-summary">
+                    {% for feature, value in input_summary.items() %}
+                    <div class="input-summary-item">
+                        <span><strong>{{ feature }}:</strong></span>
+                        <span>{{ value }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <hr>
+            <p class="text-center text-muted mb-3">Make another prediction:</p>
+            {% endif %}
+
+            <!-- Prediction Form -->
+            <form action="/predict" method="post">
+                <div class="section">
+                    <h5>🔢 Feature Values</h5>
+                    
+                    {% for feature in features %}
+                    <div class="mb-3">
+                        <label for="{{ feature }}" class="form-label">{{ feature }}</label>
+                        <input type="number" 
+                               step="any" 
+                               class="form-control" 
+                               id="{{ feature }}" 
+                               name="{{ feature }}" 
+                               placeholder="Enter value for {{ feature }}"
+                               value="{{ input_summary[feature] if input_summary is defined else '' }}"
+                               required>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-custom btn-lg">
+                        Calculate Prediction
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center mt-4">
+                <a href="/" class="btn btn-outline-secondary">← Start Over</a>
+            </div>
+
+            <!-- Info Box -->
+            <div class="mt-4 p-3 bg-light rounded">
+                <h6>💡 Tips:</h6>
+                <ul class="small mb-0">
+                    <li>Enter numeric values for all features</li>
+                    <li>Predictions work best within the range of your training data</li>
+                    <li>Extrapolation beyond training data ranges may be less accurate</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>

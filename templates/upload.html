@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Regression Trainer - Upload</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="main-card">
+            <h1 class="text-center">📊 CSV Regression Trainer</h1>
+            <p class="text-center text-muted">Upload your CSV file to get started with linear regression modeling</p>
+            
+            <form action="/upload" method="post" enctype="multipart/form-data">
+                <div class="upload-area">
+                    <div class="icon">📁</div>
+                    <h5>Choose your CSV file</h5>
+                    <p class="text-muted">Select a CSV file containing your regression data</p>
+                    <input type="file" name="file" accept=".csv" class="form-control mt-3" required>
+                </div>
+                
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-custom btn-lg">
+                        Upload & Continue →
+                    </button>
+                </div>
+            </form>
+            
+            <hr class="my-4">
+            
+            <div class="text-center">
+                <p class="text-muted mb-2">Don't have a CSV file?</p>
+                <a href="/download_template" class="btn btn-outline-secondary">
+                    Download Sample Template
+                </a>
+            </div>
+            
+            <div class="mt-4 p-3 bg-light rounded">
+                <h6>📋 Requirements:</h6>
+                <ul class="small mb-0">
+                    <li>CSV format with headers</li>
+                    <li>At least one numeric column for target (Y)</li>
+                    <li>One or more columns for features (X)</li>
+                    <li>Clean data or use preprocessing options</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>
